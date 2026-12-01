@@ -17,6 +17,10 @@ import {
   getCategoryLabels,
   toCategorySlug,
 } from "@/features/category";
+import {
+  CategorySubscription,
+  CategorySubscriptionSkeleton,
+} from "@/features/subscription";
 import Layout from "@/layouts/layout.astro";
 
 // Every category gets at least page 1, so an empty one shows its empty
@@ -76,5 +80,13 @@ const articles = await Promise.all(
     articles={articles}
     popular={popular.map((article) => toArticlePreview(article, { category }))}
     page={{ current: page.currentPage, last: page.lastPage }}
-  />
+  >
+    <CategorySubscription
+      slot="subscription"
+      client:only="react"
+      category={category}
+    >
+      <CategorySubscriptionSkeleton slot="fallback" />
+    </CategorySubscription>
+  </CategoryArticles>
 </Layout>

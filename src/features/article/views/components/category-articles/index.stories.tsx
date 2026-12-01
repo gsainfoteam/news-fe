@@ -1,5 +1,9 @@
 import { type Meta, type StoryObj } from "@storybook/react-vite";
 
+import { mockUser, handleMe } from "@/features/auth/models/mocks";
+import { CategorySubscription } from "@/features/subscription";
+import { handleSubscriptions } from "@/features/subscription/models/mocks";
+
 import { CategoryArticles } from ".";
 import { createMockArticles } from "../../../models/mocks";
 import { getPopularArticles } from "../../../viewmodels/article-list";
@@ -12,13 +16,17 @@ const preview = (list: typeof all) =>
 const meta = {
   title: "Article/CategoryArticles",
   component: CategoryArticles,
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    msw: { handlers: [handleMe(mockUser()), ...handleSubscriptions()] },
+  },
   args: {
     category: "ACADEMIC_RESEARCH",
     total: 42,
     articles: preview(all),
     popular: preview(getPopularArticles(all)),
     page: { current: 1, last: 5 },
+    subscription: <CategorySubscription category="ACADEMIC_RESEARCH" />,
   },
   render: (args) => (
     <div className="page-container">
