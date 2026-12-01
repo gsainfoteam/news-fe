@@ -9,6 +9,13 @@ import { cn } from "@/common/lib/cn";
 
 import { type SaveComment } from "../../../viewmodels/use-comment-mutations";
 
+// Focusing a prefilled textarea leaves the caret before the text. A ref sets it
+// once on mount; `onFocus` would also move it on every later focus. Defined
+// outside the component so a new identity doesn't run it on each render.
+const moveCaretToEnd = (textarea: HTMLTextAreaElement | null) => {
+  textarea?.setSelectionRange(textarea.value.length, textarea.value.length);
+};
+
 export function CommentForm({
   save,
   label,
@@ -42,6 +49,7 @@ export function CommentForm({
     >
       <div className="overflow-hidden rounded-lg border border-input bg-background transition-colors focus-within:border-ring focus-within:outline-3 focus-within:outline-ring/22">
         <Textarea
+          ref={moveCaretToEnd}
           value={content}
           onChange={(event) => setContent(event.target.value)}
           readOnly={save.isPending}
