@@ -357,6 +357,8 @@
       "joined": "Joined",
       "name": "Name",
       "role": "Position",
+      "subscription": "Email subscriptions",
+      "subscriptionHelp": "Subscribe to a category to get its new articles by email.",
       "title": "My account"
     },
     "menu": {
@@ -741,5 +743,26 @@
   "site": {
     "description": "The student newspaper of the Gwangju Institute of Science and Technology (GIST).",
     "name": "GIST Newspaper"
+  },
+  "subscription": {
+    "button": {
+      "categoryOff": "Subscribe to {{category}}",
+      "categoryOn": "Subscribed to {{category}}",
+      "off": "Subscribe",
+      "on": "Subscribed"
+    },
+    "covered": "Included in {{section}}",
+    "description": "We email {{email}} when a new article appears in a category you subscribe to.",
+    "error": {
+      "title": "Couldn't load your subscriptions"
+    },
+    "note": "We email you new articles.",
+    "optOutNote": "If you opted out from one of our emails, no more emails arrive even if a category shows as subscribed here. Unsubscribe and subscribe again to resume them.",
+    "retry": "Reload subscription",
+    "title": "Subscription settings",
+    "toast": {
+      "subscribeFailed": "Couldn't subscribe to {{category}}",
+      "unsubscribeFailed": "Couldn't unsubscribe from {{category}}"
+    }
   }
 }

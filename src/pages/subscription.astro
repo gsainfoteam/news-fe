@@ -1,0 +1,12 @@
+---
+import { getPageI18n } from "@/common/lib/i18n";
+import { SubscriptionPage } from "@/features/subscription";
+import Layout from "@/layouts/layout.astro";
+
+const { t } = getPageI18n(Astro.currentLocale);
+const title = t("subscription.title", "구독 설정");
+---
+
+<Layout title={title} noindex>
+  <SubscriptionPage client:only="react" />
+</Layout>

@@ -8,9 +8,11 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/common/components/ui/avatar";
-import { Button } from "@/common/components/ui/button";
+import { Button, buttonVariants } from "@/common/components/ui/button";
 import { Separator } from "@/common/components/ui/separator";
+import { cn } from "@/common/lib/cn";
 import { useDayjs } from "@/common/lib/dayjs";
+import { localizePath } from "@/common/lib/languages";
 
 import { type User } from "../../../models";
 import { getRoleLabels } from "../../../viewmodels/role";
@@ -26,7 +28,7 @@ export function MyPage() {
 }
 
 function MyProfile({ user, onLogout }: { user: User; onLogout: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const dayjs = useDayjs();
   const role = user.role ? getRoleLabels(t)[user.role] : undefined;
   const date = (value: Date) => dayjs(value).format("LL");
@@ -47,6 +49,26 @@ function MyProfile({ user, onLogout }: { user: User; onLogout: () => void }) {
       </section>
 
       <NicknameForm user={user} />
+
+      <section className="flex items-center justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <h2 className="text-h4">
+            {t("auth.me.subscription", "이메일 구독")}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            {t(
+              "auth.me.subscriptionHelp",
+              "카테고리를 구독하면 새 기사를 이메일로 보내 드립니다.",
+            )}
+          </p>
+        </div>
+        <a
+          href={localizePath(i18n.language, "/subscription")}
+          className={cn(buttonVariants({ variant: "outline" }))}
+        >
+          {t("subscription.title", "구독 설정")}
+        </a>
+      </section>
 
       <Separator />
 

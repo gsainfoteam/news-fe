@@ -1,3 +1,5 @@
+import { type ReactNode } from "react";
+
 import { type i18n as I18n } from "i18next";
 import { I18nextProvider, useTranslation } from "react-i18next";
 
@@ -33,6 +35,7 @@ function CategoryArticlesContent({
   articles,
   popular,
   page,
+  subscription,
 }: Omit<CategoryArticles.Props, "i18n">) {
   const { t } = useTranslation();
   const labels = getCategoryLabels(t);
@@ -42,15 +45,16 @@ function CategoryArticlesContent({
 
   return (
     <div className="pt-10 pb-24 mobile:pt-6 mobile:pb-16">
-      {/* No wrap: a long heading (English) wraps inside its own box, so the
-          count stays at its bottom right in every language. */}
-      <div className="mb-5 flex items-end justify-between gap-4 pt-2">
-        <h1 className="min-w-0 text-[56px] leading-none font-extrabold tracking-[-0.045em] mobile:text-[36px]">
-          {heading}
-        </h1>
-        <p className="shrink-0 text-sm text-subtle-foreground tabular-nums">
-          {t("article.count", "기사 {{count}}건", { count: total })}
-        </p>
+      <div className="mb-5 flex items-end justify-between gap-x-8 gap-y-5 pt-2 mobile:flex-col mobile:items-stretch">
+        <div className="flex min-w-0 flex-col gap-4 mobile:gap-3">
+          <h1 className="text-[56px] leading-none font-extrabold tracking-[-0.045em] mobile:text-[36px]">
+            {heading}
+          </h1>
+          <p className="text-sm text-subtle-foreground tabular-nums">
+            {t("article.count", "기사 {{count}}건", { count: total })}
+          </p>
+        </div>
+        {subscription}
       </div>
       <CategoryTabs current={category} />
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_300px] items-start gap-[72px] mobile:grid-cols-1">
@@ -85,5 +89,7 @@ export namespace CategoryArticles {
     articles: ArticlePreview[];
     popular: ArticlePreview[];
     page: { current: number; last: number };
+    /** The subscribe island, passed as a slot so only it hydrates. */
+    subscription?: ReactNode;
   };
 }

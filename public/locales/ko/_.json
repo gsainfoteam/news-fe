@@ -348,6 +348,8 @@
       "joined": "가입일",
       "name": "이름",
       "role": "직책",
+      "subscription": "이메일 구독",
+      "subscriptionHelp": "카테고리를 구독하면 새 기사를 이메일로 보내 드립니다.",
       "title": "내 정보"
     },
     "menu": {
@@ -724,5 +726,26 @@
   "site": {
     "description": "광주과학기술원(GIST) 학생들이 만드는 신문입니다.",
     "name": "지스트신문"
+  },
+  "subscription": {
+    "button": {
+      "categoryOff": "{{category}} 구독",
+      "categoryOn": "{{category}} 구독 중",
+      "off": "구독",
+      "on": "구독 중"
+    },
+    "covered": "{{section}} 구독에 포함",
+    "description": "구독한 카테고리에 새 기사가 올라오면 {{email}} 주소로 이메일을 보내 드립니다.",
+    "error": {
+      "title": "구독 정보를 불러오지 못했습니다"
+    },
+    "note": "새 기사를 이메일로 보내 드립니다.",
+    "optOutNote": "받은 이메일에서 수신거부했다면 여기에서 구독 중으로 보여도 이메일이 오지 않습니다. 구독을 취소했다가 다시 구독하면 다시 받습니다.",
+    "retry": "구독 정보 다시 불러오기",
+    "title": "구독 설정",
+    "toast": {
+      "subscribeFailed": "{{category}} 카테고리를 구독하지 못했습니다",
+      "unsubscribeFailed": "{{category}} 카테고리 구독을 취소하지 못했습니다"
+    }
   }
 }
