@@ -29,5 +29,5 @@ export const zNicknameInput = zUpdateNicknameDto;
 export const PERMISSIONS = zUserDto.shape.permission.options;
 export type Permission = (typeof PERMISSIONS)[number];
 
-export const MEMBER_ROLES = zUserDto.shape.role.unwrap().options;
+export const MEMBER_ROLES = zUserDto.shape.role.unwrap().unwrap().options;
 export type MemberRole = (typeof MEMBER_ROLES)[number];
