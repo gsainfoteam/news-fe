@@ -60,6 +60,15 @@ export default defineConfig({
         };
       },
       schemas: {
+        // news-be sends `null` for a reader with no role but leaves it out of the
+        // enum, so the generator drops the `nullable` and `/user/me` fails
+        // validation for everyone outside the newsroom.
+        UserDto: (schema) => {
+          const role = "properties" in schema && schema.properties?.role;
+          if (role && typeof role === "object" && "enum" in role) {
+            role.enum?.push(null);
+          }
+        },
         // news-be counts articles with raw `count(*)`, so Postgres' bigint
         // arrives as a string. Accept both until the backend returns a number,
         // otherwise response validation fails every article list.
