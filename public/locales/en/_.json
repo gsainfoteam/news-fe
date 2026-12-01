@@ -428,6 +428,43 @@
     "viewAll": "View all"
   },
   "comment": {
+    "anonymous": "Anonymous",
+    "delete": "Delete",
+    "deleted": "This comment was deleted",
+    "edit": "Edit",
+    "edited": "(edited)",
+    "editing": "Editing",
+    "empty": {
+      "description": "Be the first to comment on this article.",
+      "title": "No comments yet"
+    },
+    "error": "Couldn't load the comments",
+    "form": {
+      "as": "Commenting as {{name}}",
+      "asAnonymous": "Commenting anonymously",
+      "cancel": "Cancel",
+      "editLabel": "Edit comment",
+      "failed": "Couldn't save your comment. Please try again in a moment.",
+      "label": "Write a comment",
+      "placeholder": "Leave a comment",
+      "replyLabel": "Write a reply",
+      "replyPlaceholder": "Leave a reply",
+      "replyTo": "Replying to {{name}}",
+      "replyToAnonymous": "Replying to an anonymous reader",
+      "save": "Save",
+      "submit": "Post"
+    },
+    "login": {
+      "description": "You can log in with your Infoteam account",
+      "title": "Log in to leave a comment"
+    },
+    "mine": "You",
+    "remove": {
+      "description": "You can't undo this. Any replies will stay.",
+      "failed": "Couldn't delete your comment. Please try again in a moment.",
+      "title": "Delete this comment?"
+    },
+    "reply": "Reply",
     "title": "Comments"
   },
   "error": {
