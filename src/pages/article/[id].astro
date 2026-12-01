@@ -15,6 +15,7 @@ import {
   type Article,
 } from "@/features/article";
 import { getCategoryLabels } from "@/features/category";
+import { CommentCount, Comments } from "@/features/comment";
 import Layout from "@/layouts/layout.astro";
 
 // The list already carries each body, so the build never calls the detail
@@ -77,7 +78,14 @@ const previews = (list: Article[], width?: number) =>
     section={section}
     latestInSection={await previews(latestInSection, 144)}
     continueReading={await previews(continueReading, 400)}
-  />
+  >
+    {
+      /* `client:idle`, not `client:visible`: loading the comments is what counts
+        a view, and a reader who never scrolls this far still read the page. */
+    }
+    <Comments slot="comments" client:idle articleId={article.id} />
+    <CommentCount slot="comment-count" client:idle articleId={article.id} />
+  </ArticlePage>
 </Layout>
 
 <script>

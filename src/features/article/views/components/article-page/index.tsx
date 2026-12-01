@@ -45,8 +45,9 @@ export namespace ArticlePage {
     section?: Category;
     latestInSection: ArticlePreview[];
     continueReading: ArticlePreview[];
-    /** The comment island (NEF-19); Astro passes it as `slot="comments"`. */
+    /** The comment islands; Astro passes them as slots. */
     comments?: ReactNode;
+    commentCount?: ReactNode;
   };
 }
 
@@ -57,6 +58,7 @@ function ArticlePageContent({
   latestInSection,
   continueReading,
   comments,
+  commentCount,
 }: Omit<ArticlePage.Props, "i18n">) {
   const { t, i18n } = useTranslation();
   const labels = getCategoryLabels(t);
@@ -88,7 +90,7 @@ function ArticlePageContent({
         )}
       </header>
 
-      <Byline article={article} />
+      <Byline article={article} commentCount={commentCount} />
 
       <div className="mt-10 grid grid-cols-[minmax(0,1fr)_300px] items-start gap-[72px] mobile:mt-8 mobile:grid-cols-1 mobile:gap-12">
         <div className="min-w-0">
@@ -113,9 +115,14 @@ function ArticlePageContent({
             aria-labelledby="comments-title"
             className="mt-14 max-w-[680px] scroll-mt-6"
           >
-            <h2 id="comments-title" className="pb-4 text-h4 font-extrabold">
-              {t("comment.title", "댓글")}
-            </h2>
+            <div className="flex items-baseline gap-2 pb-4">
+              <h2 id="comments-title" className="text-h4 font-extrabold">
+                {t("comment.title", "댓글")}
+              </h2>
+              <span className="text-sm text-subtle-foreground">
+                {commentCount}
+              </span>
+            </div>
             {comments}
           </section>
         </div>
@@ -185,7 +192,10 @@ function ArticlePageContent({
   );
 }
 
-function Byline({ article }: { article: ArticleDetail }) {
+function Byline({
+  article,
+  commentCount,
+}: Pick<ArticlePage.Props, "article" | "commentCount">) {
   const { t, i18n } = useTranslation();
   const dayjs = useDayjs();
   const format = (date: Date) => dayjs(date).format("YYYY.MM.DD HH:mm");
@@ -262,6 +272,7 @@ function Byline({ article }: { article: ArticleDetail }) {
         >
           <MessageCircleIcon aria-hidden="true" />
           {t("comment.title", "댓글")}
+          {commentCount}
         </a>
       </div>
     </div>
