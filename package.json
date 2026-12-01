@@ -14,11 +14,11 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "gen:api": "bun --bun openapi-ts",
-    "gen:i18n": "i18next-cli extract && i18next-cli types",
+    "gen:i18n": "i18next-cli extract --sync-primary && i18next-cli types",
     "i18n:extract": "i18next-cli extract",
     "i18n:types": "i18next-cli types",
     "i18n:status": "i18next-cli status",
-    "i18n:check": "i18next-cli extract --ci && i18next-cli status",
+    "i18n:check": "i18next-cli extract --ci --sync-primary && i18next-cli status && ! grep -rn '\": \"\"' public/locales",
     "ui:fix": "perl -pi -e 's|from \"cn\"|from \"@/common/lib/cn\"|' src/common/components/ui/*.tsx && eslint --fix src/common/components/ui"
   },
   "dependencies": {
