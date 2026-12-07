@@ -1,0 +1,24 @@
+name: staging
+
+# The staging Pages project builds from Git, so a rebuild only needs its deploy hook.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: staging
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::CF_STAGING_DEPLOY_HOOK secret is not set"
+            exit 1
+          fi
+          curl -fsS -X POST "$HOOK"
+        env:
+          HOOK: ${{ secrets.CF_STAGING_DEPLOY_HOOK }}
