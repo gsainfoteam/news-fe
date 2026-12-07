@@ -5,7 +5,7 @@ import {
   aboutQueryKey,
   createHistoryMutation,
   deleteHistoryMutation,
-  type AboutInput,
+  type AboutUpdate,
   type HistoryInput,
   updateAboutMutation,
   updateHistoryMutation,
@@ -39,7 +39,7 @@ export function useAbout() {
     about: query.data,
     status: query.status,
     retry: () => void query.refetch(),
-    saveAbout: (body: AboutInput) => update.mutateAsync({ body }),
+    saveAbout: (body: AboutUpdate) => update.mutateAsync({ body }),
     addHistory: (body: HistoryInput) => create.mutateAsync({ body }),
     updateHistory: (id: number, body: HistoryInput) =>
       edit.mutateAsync({ path: { id }, body }),
