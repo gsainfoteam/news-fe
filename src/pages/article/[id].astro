@@ -3,10 +3,12 @@ import { type GetStaticPaths, type InferGetStaticPropsType } from "astro";
 
 import { getPageI18n } from "@/common/lib/i18n";
 import { optimizeImage } from "@/common/lib/image";
+import { localizePath } from "@/common/lib/languages";
 import {
   ArticlePage,
   fetchAllArticles,
   getArticleMeta,
+  getArticlePath,
   getPopularArticles,
   getRelatedArticles,
   isNotice,
@@ -20,21 +22,26 @@ import Layout from "@/layouts/layout.astro";
 
 // The list already carries each body, so the build never calls the detail
 // API (which counts a view). An article published after the build is a 404
-// until the next one. Notices get /notice/[id] instead.
+// until the next one. Notices live at /notice/[id]; their /article/[id] only
+// redirects there, for links saved in imported bodies and sent mails.
 export const getStaticPaths = (async () => {
   const articles = await fetchAllArticles();
-  return articles
-    .filter((article) => !isNotice(article))
-    .map((article) => ({
-      params: { id: String(article.id) },
-      props: { article },
-    }));
+  return articles.map((article) => ({
+    params: { id: String(article.id) },
+    props: { article },
+  }));
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { article } = Astro.props;
 const i18n = getPageI18n(Astro.currentLocale);
+if (isNotice(article)) {
+  return Astro.redirect(
+    localizePath(i18n.language, getArticlePath(article)),
+    301,
+  );
+}
 const detail = await toArticleDetail(article);
 const meta = getArticleMeta(detail, getCategoryLabels(i18n.t));
 
