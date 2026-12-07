@@ -129,7 +129,7 @@
       "view": "View on site",
       "viewsShort": "{{views}} views"
     },
-    "cms": "",
+    "cms": "CMS",
     "editor": {
       "applyLink": "Apply",
       "authors": "Authors",
@@ -308,7 +308,7 @@
     "count_other": "{{count}} issues",
     "description": "Every printed issue of the paper, as a PDF.",
     "empty": "No issues have been uploaded yet",
-    "pageDescription": "",
+    "pageDescription": "Read GIST Newspaper's printed issues as PDFs.",
     "title": "Print editions",
     "year": "{{year}}"
   },
@@ -335,7 +335,7 @@
   "auth": {
     "callback": {
       "pending": "Logging in",
-      "title": ""
+      "title": "Log in"
     },
     "error": {
       "title": "Couldn't load your account"
@@ -441,8 +441,8 @@
     "navLabel": "Categories",
     "NOTICE": "Notices",
     "OPINION": "Opinion",
-    "pageDescription": "",
-    "pageTitle": "",
+    "pageDescription": "{{category}} articles from the GIST Newspaper",
+    "pageTitle": "{{category}}, page {{page}}",
     "PLANNING": "Features",
     "PLANNING_SPECIAL": "Features & Specials",
     "READERS_COMMITTEE": "Readers' Committee",
@@ -684,8 +684,8 @@
     },
     "newer": "Next",
     "older": "Previous",
-    "pageDescription": "",
-    "pageTitle": "",
+    "pageDescription": "Notices from the GIST Newspaper",
+    "pageTitle": "{{title}}, page {{page}}",
     "publishedAt": "Posted {{date}}",
     "title": "Notices",
     "updatedAt": "Updated {{date}}"
@@ -753,10 +753,10 @@
       "titlePlaceholder": "Sum up your tip in one line"
     },
     "page": {
-      "heading": "",
-      "kicker": "",
-      "lead": "",
-      "title": ""
+      "heading": "Send a tip to the GIST Newspaper",
+      "kicker": "Tips",
+      "lead": "Tell us about something worth reporting. A reporter will review it and may contact you using the details you leave.",
+      "title": "Send a tip"
     }
   },
   "role": {
@@ -790,8 +790,8 @@
     "loadMore": "Load more",
     "loadMoreFailed": "Couldn't load more. Try again",
     "page": {
-      "heading": "",
-      "title": ""
+      "heading": "Search articles",
+      "title": "Search"
     },
     "progress": "{{shown}} of {{total}}",
     "sort": "Sort",
@@ -802,7 +802,7 @@
     "summary_other": "<total/> results for <query/>"
   },
   "site": {
-    "description": "",
+    "description": "The student newspaper of the Gwangju Institute of Science and Technology (GIST).",
     "name": "GIST Newspaper"
   },
   "subscription": {
