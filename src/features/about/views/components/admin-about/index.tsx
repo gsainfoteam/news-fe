@@ -9,9 +9,11 @@ import { localizePath } from "@/common/lib/languages";
 import { AdminGuard, AdminPageHeader } from "@/features/admin";
 
 import { toAboutFormValues } from "../../../viewmodels/about-form";
+import { uploadOrganizationChart } from "../../../viewmodels/upload-organization-chart";
 import { useAbout } from "../../../viewmodels/use-about";
 import { AboutInfoForm } from "../about-info-form";
 import { HistoryEditor } from "../history-editor";
+import { OrganizationChartEditor } from "../organization-chart-editor";
 
 export function AdminAbout() {
   return (
@@ -55,7 +57,7 @@ export function AboutManagement() {
         title={t("about.admin.title", "신문 소개")}
         description={t(
           "about.admin.description",
-          "신문 소개 페이지의 소개 문구, 발행 정보, 연혁을 고칩니다",
+          "신문 소개 페이지의 소개 문구, 발행 정보, 조직도, 연혁을 고칩니다",
         )}
         actions={
           <a
@@ -91,6 +93,29 @@ export function AboutManagement() {
                 () => about.saveAbout(changes),
                 t("about.toast.saved", "소개를 저장했습니다"),
                 t("about.toast.saveFailed", "소개를 저장하지 못했습니다"),
+              )
+            }
+          />
+          <OrganizationChartEditor
+            url={about.about.organizationChartUrl}
+            onUpload={(file) =>
+              run(
+                async () =>
+                  about.saveAbout({
+                    organizationChartKey: await uploadOrganizationChart(file),
+                  }),
+                t("about.toast.chartSaved", "조직도를 올렸습니다"),
+                t("about.toast.chartSaveFailed", "조직도를 올리지 못했습니다"),
+              )
+            }
+            onRemove={() =>
+              run(
+                () => about.saveAbout({ organizationChartKey: null }),
+                t("about.toast.chartRemoved", "조직도를 내렸습니다"),
+                t(
+                  "about.toast.chartRemoveFailed",
+                  "조직도를 내리지 못했습니다",
+                ),
               )
             }
           />

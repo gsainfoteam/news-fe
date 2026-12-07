@@ -17,6 +17,10 @@ export {
   toPlainText,
 } from "./viewmodels/article-content";
 export {
+  ARTICLE_IMAGE_ACCEPT,
+  checkArticleImage,
+} from "./viewmodels/article-editor";
+export {
   getArticleMeta,
   getRelatedArticles,
   toArticleDetail,
