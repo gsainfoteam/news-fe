@@ -4,13 +4,18 @@
     "admin": {
       "addHistory": "Add entry",
       "cancel": "Cancel",
+      "chartHelp": "One jpg, png, webp or gif image is shown on the organization chart page",
+      "chartPreview": "Current organization chart",
+      "chartRemove": "Take down chart",
+      "chartReplace": "Replace image",
+      "chartUpload": "Upload image",
       "content": "Content",
       "contentPlaceholder": "e.g. Issue 50 of the GIST Newspaper published",
       "date": "Date",
       "delete": "Delete",
       "deleteEntry": "Delete {{date}}",
       "deleteTitle": "Delete the {{date}} entry?",
-      "description": "Edit the introduction, masthead and history on the About page",
+      "description": "Edit the introduction, masthead, organization chart and history on the About page",
       "edit": "Edit",
       "editEntry": "Edit {{date}}",
       "historyCount_one": "{{count}} entry",
@@ -23,6 +28,14 @@
       "title": "About",
       "unchanged": "No changes",
       "viewPage": "View page"
+    },
+    "department": {
+      "alumni": "Alumni",
+      "cub": "Cub reporters",
+      "design": "Design",
+      "digital": "Digital Content",
+      "editorial": "Editorial board",
+      "reporting": "Reporting"
     },
     "director": "Faculty advisor",
     "editorInChief": "Editor-in-chief",
@@ -46,8 +59,19 @@
     "introduction": "Introduction",
     "kicker": "About",
     "masthead": "Masthead",
+    "nav": "About menu",
+    "organization": "Organization chart",
+    "organizationAlt": "GIST Newspaper organization chart",
+    "organizationEmpty": "No organization chart has been added yet.",
+    "organizationOriginal": "Select the image to open the original in a new tab.",
     "publisher": "Publisher",
+    "staff": "Our staff",
+    "staffEmpty": "No reporters have been added yet.",
     "toast": {
+      "chartRemoved": "Took down the organization chart",
+      "chartRemoveFailed": "Couldn't take down the organization chart",
+      "chartSaved": "Uploaded the organization chart",
+      "chartSaveFailed": "Couldn't upload the organization chart",
       "historyAdded": "Entry added",
       "historyAddFailed": "Couldn't add the entry",
       "historyDeleted": "Entry deleted",
@@ -105,7 +129,7 @@
       "view": "View on site",
       "viewsShort": "{{views}} views"
     },
-    "cms": "CMS",
+    "cms": "",
     "editor": {
       "applyLink": "Apply",
       "authors": "Authors",
@@ -284,7 +308,7 @@
     "count_other": "{{count}} issues",
     "description": "Every printed issue of the paper, as a PDF.",
     "empty": "No issues have been uploaded yet",
-    "pageDescription": "Read GIST Newspaper's printed issues as PDFs.",
+    "pageDescription": "",
     "title": "Print editions",
     "year": "{{year}}"
   },
@@ -311,7 +335,7 @@
   "auth": {
     "callback": {
       "pending": "Logging in",
-      "title": "Log in"
+      "title": ""
     },
     "error": {
       "title": "Couldn't load your account"
@@ -417,8 +441,8 @@
     "navLabel": "Categories",
     "NOTICE": "Notices",
     "OPINION": "Opinion",
-    "pageDescription": "{{category}} articles from the GIST Newspaper",
-    "pageTitle": "{{category}}, page {{page}}",
+    "pageDescription": "",
+    "pageTitle": "",
     "PLANNING": "Features",
     "PLANNING_SPECIAL": "Features & Specials",
     "READERS_COMMITTEE": "Readers' Committee",
@@ -660,8 +684,8 @@
     },
     "newer": "Next",
     "older": "Previous",
-    "pageDescription": "Notices from the GIST Newspaper",
-    "pageTitle": "{{title}}, page {{page}}",
+    "pageDescription": "",
+    "pageTitle": "",
     "publishedAt": "Posted {{date}}",
     "title": "Notices",
     "updatedAt": "Updated {{date}}"
@@ -729,10 +753,10 @@
       "titlePlaceholder": "Sum up your tip in one line"
     },
     "page": {
-      "heading": "Send a tip to the GIST Newspaper",
-      "kicker": "Tips",
-      "lead": "Tell us about something worth reporting. A reporter will review it and may contact you using the details you leave.",
-      "title": "Send a tip"
+      "heading": "",
+      "kicker": "",
+      "lead": "",
+      "title": ""
     }
   },
   "role": {
@@ -766,8 +790,8 @@
     "loadMore": "Load more",
     "loadMoreFailed": "Couldn't load more. Try again",
     "page": {
-      "heading": "Search articles",
-      "title": "Search"
+      "heading": "",
+      "title": ""
     },
     "progress": "{{shown}} of {{total}}",
     "sort": "Sort",
@@ -778,7 +802,7 @@
     "summary_other": "<total/> results for <query/>"
   },
   "site": {
-    "description": "The student newspaper of the Gwangju Institute of Science and Technology (GIST).",
+    "description": "",
     "name": "GIST Newspaper"
   },
   "subscription": {

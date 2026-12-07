@@ -1,0 +1,18 @@
+---
+import { getPageI18n } from "@/common/lib/i18n";
+import { optimizeImage } from "@/common/lib/image";
+import { loadAbout, OrganizationChartPage } from "@/features/about";
+import Layout from "@/layouts/layout.astro";
+
+const i18n = getPageI18n(Astro.currentLocale);
+const { t } = i18n;
+const original = (await loadAbout()).organizationChartUrl;
+const chart = original
+  ? { src: (await optimizeImage(original, 1600)) ?? original, original }
+  : null;
+const title = t("about.organization", "조직도");
+---
+
+<Layout title={title}>
+  <OrganizationChartPage i18n={i18n} chart={chart} />
+</Layout>

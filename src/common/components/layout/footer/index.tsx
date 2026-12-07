@@ -112,6 +112,15 @@ function FooterContent() {
             <a href={path("/about")} className="hover:text-foreground">
               {t("footer.about", "신문 소개")}
             </a>
+            <a
+              href={path("/about/organization")}
+              className="hover:text-foreground"
+            >
+              {t("about.organization", "조직도")}
+            </a>
+            <a href={path("/about/staff")} className="hover:text-foreground">
+              {t("about.staff", "기자단 소개")}
+            </a>
             {SOCIAL_LINKS.map(({ label, href }) => (
               <a
                 key={label}
