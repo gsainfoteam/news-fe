@@ -76,8 +76,8 @@ function Subscriptions() {
   }
 }
 
-// NOTICE stays out (CATEGORY_GROUPS has none): news-be links every mail to
-// /article/<id>, but a notice lives at /notice/<id>, so its mail leads to 404.
+// NOTICE stays out (CATEGORY_GROUPS has none): notice subscriptions are not
+// offered yet; notice mails no longer 404, so adding it is a separate decision.
 function CategoryList({
   subscriptions,
 }: {
