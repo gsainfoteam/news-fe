@@ -5,6 +5,7 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 import { EmptyState } from "@/common/components/ui/empty-state";
 import { i18n as appI18n } from "@/common/lib/i18n";
 
+import { toSafeUrl } from "../../../viewmodels/about-page";
 import { AboutHeader } from "../about-header";
 
 // Own React root under Astro; see Header for why i18n is a prop.
@@ -42,7 +43,11 @@ function OrganizationChartContent({
         {chart ? (
           <figure className="flex flex-col gap-3">
             {/* Small labels in the chart need the full file to read. */}
-            <a href={chart.original} target="_blank" rel="noopener noreferrer">
+            <a
+              href={toSafeUrl(chart.original)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 src={chart.src}
                 alt={t("about.organizationAlt", "지스트신문 조직도")}
