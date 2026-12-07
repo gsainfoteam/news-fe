@@ -21,3 +21,6 @@ export async function onRequestGet(context: Context) {
   const path = legacyPath(url.searchParams, noticeIds);
   return path ? Response.redirect(new URL(path, url), 301) : context.next();
 }
+
+// Without this, HEAD /?p=<id> falls through to the home page with 200.
+export const onRequestHead = onRequestGet;
