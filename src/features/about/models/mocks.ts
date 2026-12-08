@@ -1,14 +1,15 @@
-import { delay, HttpResponse } from "msw";
+import { delay, http, HttpResponse } from "msw";
 
 import {
   handleCreateHistory,
   handleDeleteHistory,
   handleGetAbout,
+  handleGetOrganizationChartUploadUrl,
   handleUpdateAbout,
   handleUpdateHistory,
 } from "@/@types/api/msw.gen";
 
-import { type About, type HistoryEntry } from ".";
+import { type About, type HistoryEntry, type StaffMember } from ".";
 
 // Trimmed from staging's `GET /about`.
 export const MOCK_ABOUT: About = {
@@ -22,6 +23,7 @@ export const MOCK_ABOUT: About = {
   email: "editor@gist.ac.kr",
   homepage: "https://www.gistnews.co.kr",
   instagram: "https://www.instagram.com/gistnews._.official",
+  organizationChartUrl: null,
   histories: [
     { id: 1, date: "2015-02-10", content: "학내독립언론 지스캐치 창간" },
     {
@@ -59,6 +61,50 @@ export const MOCK_ABOUT: About = {
   ],
 };
 
+// A drawn chart, so stories need no image host.
+export const MOCK_CHART_URL = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" font-family="sans-serif" font-size="28" text-anchor="middle"><rect width="1200" height="640" fill="#fff"/><g fill="none" stroke="#999" stroke-width="2"><path d="M600 130v80M180 210h840M180 210v60M460 210v60M740 210v60M1020 210v60"/></g><g fill="#f4f4f4" stroke="#333" stroke-width="2"><rect x="480" y="50" width="240" height="80" rx="8"/><rect x="80" y="270" width="200" height="80" rx="8"/><rect x="360" y="270" width="200" height="80" rx="8"/><rect x="640" y="270" width="200" height="80" rx="8"/><rect x="920" y="270" width="200" height="80" rx="8"/></g><text x="600" y="100">편집장</text><text x="180" y="320">취재부</text><text x="460" y="320">디자인부</text><text x="740" y="320">디지털콘텐츠부</text><text x="1020" y="320">수습기자</text></svg>`,
+)}`;
+
+export const MOCK_STAFF: StaffMember[] = [
+  { name: "이다연", role: "EDITOR_IN_CHIEF", picture: null },
+  { name: "김서준", role: "DEPUTY_EDITOR_IN_CHIEF", picture: null },
+  { name: "이서연", role: "REPORTING_SENIOR_REPORTER", picture: null },
+  { name: "박지호", role: "REPORTING_REPORTER", picture: null },
+  { name: "윤가은", role: "REPORTING_REPORTER", picture: null },
+  { name: "최하은", role: "SENIOR_DESIGNER", picture: null },
+  { name: "정민준", role: "DIGITAL_REPORTER", picture: null },
+  { name: "박서윤", role: "CUB_REPORTER", picture: null },
+  { name: "강하준", role: "CUB_REPORTER", picture: null },
+  { name: "한지민", role: "ALUMNI", picture: null },
+  { name: "김수호", role: "ALUMNI", picture: null },
+];
+
+export { handleGetOrganizationChartUploadUrl };
+
+const MOCK_UPLOAD_URL = "https://about-chart.test/upload";
+
+export function handleOrganizationChartUpload() {
+  return [
+    handleGetOrganizationChartUploadUrl(async ({ request }) => {
+      const key = `about/mock-${(await request.json()).fileName}`;
+      return HttpResponse.json(
+        {
+          uploadUrl: `${MOCK_UPLOAD_URL}/${key}`,
+          contentType: "image/png",
+          publicUrl: MOCK_CHART_URL,
+          key,
+        },
+        { status: 201 },
+      );
+    }),
+    http.put(`${MOCK_UPLOAD_URL}/*`, async () => {
+      await delay(800);
+      return new HttpResponse(null, { status: 200 });
+    }),
+  ];
+}
+
 const error = (statusCode: number, message: string) =>
   HttpResponse.json(
     { message, error: message, statusCode },
@@ -80,9 +126,14 @@ export function handleAbout(initial: About = MOCK_ABOUT) {
     handleUpdateAbout(async ({ request }) => {
       // Lets a story type while the save is in flight.
       await delay(600);
-      about = { ...about, ...(await request.json()) };
+      const { organizationChartKey, ...changes } = await request.json();
+      about = { ...about, ...changes };
+      if (organizationChartKey !== undefined) {
+        about.organizationChartUrl = organizationChartKey && MOCK_CHART_URL;
+      }
       return HttpResponse.json(about);
     }),
+    ...handleOrganizationChartUpload(),
     handleCreateHistory(async ({ request }) => {
       const entry = { id: nextId++, ...(await request.json()) };
       about = {

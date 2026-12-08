@@ -1,0 +1,14 @@
+---
+import { getPageI18n } from "@/common/lib/i18n";
+import { groupStaff, loadStaff, StaffPage } from "@/features/about";
+import Layout from "@/layouts/layout.astro";
+
+const i18n = getPageI18n(Astro.currentLocale);
+const { t } = i18n;
+const groups = groupStaff(await loadStaff(), i18n.language);
+const title = t("about.staff", "기자단 소개");
+---
+
+<Layout title={title}>
+  <StaffPage i18n={i18n} groups={groups} />
+</Layout>

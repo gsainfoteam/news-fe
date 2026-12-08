@@ -14,6 +14,7 @@ import {
   toLinkLabel,
   toSafeUrl,
 } from "../../../viewmodels/about-page";
+import { AboutHeader, SectionHeading } from "../about-header";
 
 // Own React root under Astro; see Header for why i18n is a prop.
 export function AboutPage({ i18n = appI18n, about }: AboutPage.Props) {
@@ -36,14 +37,7 @@ function AboutPageContent({ about }: { about: AboutPageData }) {
 
   return (
     <div className="pt-12 pb-24 mobile:pt-8 mobile:pb-16">
-      <header className="flex max-w-[760px] flex-col gap-3">
-        <p className="text-xs font-bold text-brand-text">
-          {t("about.kicker", "신문 소개")}
-        </p>
-        <h1 className="text-[56px] leading-none font-extrabold tracking-[-0.045em] mobile:text-[36px]">
-          {t("site.name", "지스트신문")}
-        </h1>
-      </header>
+      <AboutHeader title={t("site.name", "지스트신문")} current="/about" />
 
       <div className="mt-10 grid grid-cols-[minmax(0,1fr)_320px] items-start gap-[72px] mobile:mt-7 mobile:grid-cols-1 mobile:gap-12">
         <div className="flex min-w-0 flex-col gap-16 mobile:gap-12">
@@ -107,17 +101,6 @@ function AboutPageContent({ about }: { about: AboutPageData }) {
         </aside>
       </div>
     </div>
-  );
-}
-
-function SectionHeading({ id, children }: { id: string; children: string }) {
-  return (
-    <h2
-      id={id}
-      className="border-b-2 border-border-strong pb-2.5 text-[15px] font-extrabold"
-    >
-      {children}
-    </h2>
   );
 }
 
