@@ -1,8 +1,10 @@
 import { describe, expect, test } from "bun:test";
 
 import {
+  filterByAuthor,
   filterByCategory,
   getArticleCount,
+  getAuthorPath,
   getPagePath,
   getPageWindow,
   getPopularArticles,
@@ -114,6 +116,19 @@ test("getPopularArticles ranks by views, newer first on ties", () => {
 test("getPagePath keeps page 1 at the base path", () => {
   expect(getPagePath("/category/campus", 1)).toBe("/category/campus");
   expect(getPagePath("/category/campus", 3)).toBe("/category/campus/3");
+});
+
+test("filterByAuthor keeps articles the member co-wrote", () => {
+  const kim = { id: "kim", name: "김도윤" };
+  const lee = { id: "lee", name: "이서연" };
+  const articles = [
+    createMockArticle(0, { authors: [kim] }),
+    createMockArticle(1, { authors: [lee, kim] }),
+    createMockArticle(2, { authors: [lee] }),
+  ];
+  expect(filterByAuthor(articles, "kim").map((a) => a.id)).toEqual([1, 2]);
+  expect(filterByAuthor(articles, "park")).toEqual([]);
+  expect(getPagePath(getAuthorPath("kim"), 2)).toBe("/author/kim/2");
 });
 
 describe("getPageWindow", () => {

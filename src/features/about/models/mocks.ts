@@ -67,17 +67,27 @@ export const MOCK_CHART_URL = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 export const MOCK_STAFF: StaffMember[] = [
-  { name: "이다연", role: "EDITOR_IN_CHIEF", picture: null },
-  { name: "김서준", role: "DEPUTY_EDITOR_IN_CHIEF", picture: null },
-  { name: "이서연", role: "REPORTING_SENIOR_REPORTER", picture: null },
-  { name: "박지호", role: "REPORTING_REPORTER", picture: null },
-  { name: "윤가은", role: "REPORTING_REPORTER", picture: null },
-  { name: "최하은", role: "SENIOR_DESIGNER", picture: null },
-  { name: "정민준", role: "DIGITAL_REPORTER", picture: null },
-  { name: "박서윤", role: "CUB_REPORTER", picture: null },
-  { name: "강하준", role: "CUB_REPORTER", picture: null },
-  { name: "한지민", role: "ALUMNI", picture: null },
-  { name: "김수호", role: "ALUMNI", picture: null },
+  { id: "staff-1", name: "이다연", role: "EDITOR_IN_CHIEF", picture: null },
+  {
+    id: "staff-2",
+    name: "김서준",
+    role: "DEPUTY_EDITOR_IN_CHIEF",
+    picture: null,
+  },
+  {
+    id: "staff-3",
+    name: "이서연",
+    role: "REPORTING_SENIOR_REPORTER",
+    picture: null,
+  },
+  { id: "staff-4", name: "박지호", role: "REPORTING_REPORTER", picture: null },
+  { id: "staff-5", name: "윤가은", role: "REPORTING_REPORTER", picture: null },
+  { id: "staff-6", name: "최하은", role: "SENIOR_DESIGNER", picture: null },
+  { id: "staff-7", name: "정민준", role: "DIGITAL_REPORTER", picture: null },
+  { id: "staff-8", name: "박서윤", role: "CUB_REPORTER", picture: null },
+  { id: "staff-9", name: "강하준", role: "CUB_REPORTER", picture: null },
+  { id: "staff-10", name: "한지민", role: "ALUMNI", picture: null },
+  { id: "staff-11", name: "김수호", role: "ALUMNI", picture: null },
 ];
 
 export { handleGetOrganizationChartUploadUrl };

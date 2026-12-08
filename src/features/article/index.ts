@@ -28,8 +28,10 @@ export {
 } from "./viewmodels/article-detail";
 export {
   ARTICLES_PER_PAGE,
+  filterByAuthor,
   filterByCategory,
   getArticleCount,
+  getAuthorPath,
   getPagePath,
   getPopularArticles,
 } from "./viewmodels/article-list";
@@ -57,6 +59,7 @@ export { ArticleCard } from "./views/components/article-card";
 export { ArticleList } from "./views/components/article-list";
 export { ArticleBody, ArticlePage } from "./views/components/article-page";
 export { ArticlePagination } from "./views/components/article-pagination";
+export { AuthorArticles } from "./views/components/author-articles";
 export { CategoryArticles } from "./views/components/category-articles";
 export { HomeArticles } from "./views/components/home-articles";
 export { PopularArticles } from "./views/components/popular-articles";

@@ -1,0 +1,71 @@
+---
+import { type GetStaticPaths, type InferGetStaticPropsType } from "astro";
+
+import { getPageI18n } from "@/common/lib/i18n";
+import { optimizeImage } from "@/common/lib/image";
+import { loadStaff } from "@/features/about";
+import {
+  ARTICLES_PER_PAGE,
+  AuthorArticles,
+  fetchAllArticles,
+  filterByAuthor,
+  isNotice,
+  toArticlePreview,
+} from "@/features/article";
+import Layout from "@/layouts/layout.astro";
+
+// One page per member on /about/staff (alumni too), so every staff link
+// resolves; a member without articles gets page 1 with the empty state.
+export const getStaticPaths = (async ({ paginate }) => {
+  const [staff, articles] = await Promise.all([
+    loadStaff(),
+    fetchAllArticles(),
+  ]);
+  const stories = articles.filter((a) => !isNotice(a));
+  return staff.flatMap((author) =>
+    paginate(filterByAuthor(stories, author.id), {
+      pageSize: ARTICLES_PER_PAGE,
+      params: { id: author.id },
+      props: { author },
+    }),
+  );
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page, author } = Astro.props;
+const i18n = getPageI18n(Astro.currentLocale);
+const { t } = i18n;
+const title =
+  page.currentPage > 1
+    ? t("author.pageTitle", "{{name}} {{page}}쪽", {
+        name: author.name,
+        page: page.currentPage,
+      })
+    : author.name;
+const description = t("author.pageDescription", "지스트신문 {{name}}의 기사", {
+  name: author.name,
+});
+
+const lead = page.currentPage === 1;
+const articles = await Promise.all(
+  page.data.map(async (article, i) => {
+    const preview = toArticlePreview(article);
+    const width = lead && i === 0 ? 960 : 400;
+    return {
+      ...preview,
+      thumbnail: await optimizeImage(preview.thumbnail, width),
+    };
+  }),
+);
+---
+
+<Layout title={title} description={description}>
+  <AuthorArticles
+    i18n={i18n}
+    author={author}
+    total={page.total}
+    articles={articles}
+    page={{ current: page.currentPage, last: page.lastPage }}
+  />
+</Layout>

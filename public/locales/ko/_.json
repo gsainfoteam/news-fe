@@ -415,6 +415,10 @@
     },
     "toHome": "홈으로 가기"
   },
+  "author": {
+    "pageDescription": "지스트신문 {{name}}의 기사",
+    "pageTitle": "{{name}} {{page}}쪽"
+  },
   "category": {
     "ACADEMIC": "학술",
     "ACADEMIC_RESEARCH": "학술·연구",

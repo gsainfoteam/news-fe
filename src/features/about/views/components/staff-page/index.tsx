@@ -5,6 +5,8 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 import { Avatar, AvatarFallback } from "@/common/components/ui/avatar";
 import { EmptyState } from "@/common/components/ui/empty-state";
 import { i18n as appI18n } from "@/common/lib/i18n";
+import { localizePath } from "@/common/lib/languages";
+import { getAuthorPath } from "@/features/article";
 import { getRoleLabels } from "@/features/auth";
 
 import {
@@ -30,7 +32,7 @@ export namespace StaffPage {
 }
 
 function StaffPageContent({ groups }: { groups: StaffGroup[] }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const roles = getRoleLabels(t);
   const departments: Record<Department, string> = {
     editorial: t("about.department.editorial", "편집단"),
@@ -60,32 +62,36 @@ function StaffPageContent({ groups }: { groups: StaffGroup[] }) {
               {departments[department]}
             </SectionHeading>
             <ul className="grid grid-cols-4 gap-x-6 mobile:grid-cols-2 mobile:gap-x-4">
-              {members.map((member, i) => (
-                <li
-                  key={`${member.name}-${i}`}
-                  className="flex items-center gap-3 border-b border-border py-4"
-                >
-                  <Avatar size="lg" aria-hidden="true">
-                    {member.picture ? (
-                      // AvatarImage renders only after hydration; this page has none.
-                      <img
-                        src={member.picture}
-                        alt=""
-                        loading="lazy"
-                        className="size-full object-cover"
-                      />
-                    ) : (
-                      <AvatarFallback>
-                        {Array.from(member.name)[0]}
-                      </AvatarFallback>
-                    )}
-                  </Avatar>
-                  <span className="flex min-w-0 flex-col">
-                    <span className="text-base font-bold">{member.name}</span>
-                    <span className="text-xs text-subtle-foreground">
-                      {roles[member.role]}
+              {members.map((member) => (
+                <li key={member.id} className="border-b border-border">
+                  <a
+                    href={localizePath(i18n.language, getAuthorPath(member.id))}
+                    className="group flex items-center gap-3 py-4"
+                  >
+                    <Avatar size="lg" aria-hidden="true">
+                      {member.picture ? (
+                        // AvatarImage renders only after hydration; this page has none.
+                        <img
+                          src={member.picture}
+                          alt=""
+                          loading="lazy"
+                          className="size-full object-cover"
+                        />
+                      ) : (
+                        <AvatarFallback>
+                          {Array.from(member.name)[0]}
+                        </AvatarFallback>
+                      )}
+                    </Avatar>
+                    <span className="flex min-w-0 flex-col">
+                      <span className="text-base font-bold group-hover:underline group-hover:underline-offset-3">
+                        {member.name}
+                      </span>
+                      <span className="text-xs text-subtle-foreground">
+                        {roles[member.role]}
+                      </span>
                     </span>
-                  </span>
+                  </a>
                 </li>
               ))}
             </ul>
