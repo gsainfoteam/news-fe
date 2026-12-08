@@ -424,6 +424,10 @@
     },
     "toHome": "Go home"
   },
+  "author": {
+    "pageDescription": "Articles by {{name}} in the GIST Newspaper",
+    "pageTitle": "{{name}}, page {{page}}"
+  },
   "category": {
     "ACADEMIC": "Academics",
     "ACADEMIC_RESEARCH": "Academics & Research",
