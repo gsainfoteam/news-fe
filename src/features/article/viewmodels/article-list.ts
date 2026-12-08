@@ -22,6 +22,16 @@ export function filterByCategory(
   );
 }
 
+export function filterByAuthor(articles: readonly Article[], authorId: string) {
+  return articles.filter((article) =>
+    article.authors.some((author) => author.id === authorId),
+  );
+}
+
+export function getAuthorPath(authorId: string) {
+  return `/author/${authorId}`;
+}
+
 // Build-time views, so "popular" means popular as of the last build.
 export function getPopularArticles(articles: readonly Article[], limit = 5) {
   return articles
